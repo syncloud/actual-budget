@@ -15,9 +15,9 @@ export async function loginViaAuthelia (
   await page.getByRole('button', { name: /(Start using|Sign in with) OpenID/ }).click()
   await shootStep(page, info, 'login-provider.png')
 
-  await page.getByPlaceholder('Username').fill(username)
-  await page.getByPlaceholder('Password').fill(password)
-  await page.getByRole('button', { name: 'Sign in' }).click()
+  await page.getByTestId('username').fill(username)
+  await page.getByTestId('password').fill(password)
+  await page.getByTestId('sign-in').click()
 
   await page.getByText(/logged in as/i).waitFor({ state: 'visible', timeout: 30_000 })
   await shootStep(page, info, 'login-done.png')
